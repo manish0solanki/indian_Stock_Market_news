@@ -1,5 +1,88 @@
 [
   {
+    "slug": "fii-buying-extends-to-10-sessions-with-6-305-37-cr-inflow-as-dii-selling-extends-to-2-sessions",
+    "title": "FII Buying Extends to 10 Sessions with ₹6,305.37 Cr Inflow as DII Selling Extends to 2 Sessions",
+    "excerpt": "Foreign investors powered the market on 30 Nov 2026, extending their buying streak to ten sessions and driving the Nifty 50 up 2.12% to close at 26,150.55. The scale of their conviction stood out: FIIs bought shares worth ₹75,861.33 Cr and sold ₹69,555.96 Cr, leaving a net inflow",
+    "category": "fiidii-flows",
+    "date": "2026-11-30T19:41:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "FII",
+      "DII",
+      "Institutional Flows",
+      "Nifty 50",
+      "Indian Stock Market"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-fii-dii-provisional"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "icil-stock-spotlight-30-nov-2026",
+    "title": "Indo Count Industries Surges 8.5% on 13.6x Volume",
+    "excerpt": "Indo Count Industries (ICIL) rose 8.45% to ₹641.60 on volume 13.6 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-11-30T19:41:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "ICIL",
+      "Indo Count Industries"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-realty-jumps-2-73-percent-as-48-of-78-stocks-advance",
+    "title": "Nifty Realty Jumps 2.73% as 48 of 78 Stocks Advance",
+    "excerpt": "The Nifty Realty index surged 2.73% to close at 985.1, powered by heavyweight developers while smaller property stocks lagged well behind. The 26.15-point gain from the previous close of 958.95 masked a clear divide between large and small companies in the sector.",
+    "category": "sector-analysis",
+    "date": "2026-11-30T19:41:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty Realty",
+      "Sector Analysis",
+      "Realty",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-30-nov-2026",
+    "title": "Nifty 50 Daily Wrap — 30 Nov 2026: Gains 2.12%",
+    "excerpt": "Banks powered a broad rally on Dalal Street, lifting the Nifty 50 by 543.35 points, or 2.12%, to 26,150.55.",
+    "category": "daily-wrap",
+    "date": "2026-11-30T19:41:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Bullish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-buying-extends-to-10-sessions-with-1-634-33-cr-inflow-as-diis-turn-sellers",
     "title": "FII Buying Extends to 10 Sessions with ₹1,634.33 Cr Inflow as DIIs Turn Sellers",
     "excerpt": "Foreign investors extended their buying streak to ten sessions on 27 Nov 2026, but the Nifty 50 still slipped 1.07% to close at 25607.2, showing that institutional support did not translate into index gains.",
