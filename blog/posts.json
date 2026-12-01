@@ -1,5 +1,67 @@
 [
   {
+    "slug": "mtartech-stock-spotlight-1-dec-2026",
+    "title": "Mtar Technologies Surges 20.0% on 7.5x Volume, Reclaims 50-Day Average",
+    "excerpt": "Mtar Technologies surged 20% on 1 Dec 2026, closing at ₹7,047.5 against the previous close of ₹5,873, as trading activity jumped far beyond normal levels. The stock recorded volume of 14,06,016 shares, compared with a three-month average of 1,87,282 shares, making turnover 7.5 ti",
+    "category": "stock-spotlight",
+    "date": "2026-12-01T15:39:27+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "MTARTECH",
+      "Mtar Technologies"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-realty-falls-1-67-percent-as-large-caps-lead-the-decline",
+    "title": "Nifty Realty Falls 1.67% as Large Caps Lead the Decline",
+    "excerpt": "The Nifty Realty index slid 1.67% to 968.6 on 1 Dec 2026, shedding 16.5 points from its previous close of 985.1 as heavyweight counters dragged the sector lower.",
+    "category": "sector-analysis",
+    "date": "2026-12-01T15:39:27+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty Realty",
+      "Sector Analysis",
+      "Realty",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-1-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 1 Dec 2026: Drops 0.98%",
+    "excerpt": "A sharp late-session slide dragged the Nifty 50 down 257.3 points, or 0.98%, to close at 25893.25, even as the broader market painted a surprisingly resilient picture.",
+    "category": "daily-wrap",
+    "date": "2026-12-01T15:39:27+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Bearish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-buying-extends-to-10-sessions-with-6-305-37-cr-inflow-as-dii-selling-extends-to-2-sessions",
     "title": "FII Buying Extends to 10 Sessions with ₹6,305.37 Cr Inflow as DII Selling Extends to 2 Sessions",
     "excerpt": "Foreign investors powered the market on 30 Nov 2026, extending their buying streak to ten sessions and driving the Nifty 50 up 2.12% to close at 26,150.55. The scale of their conviction stood out: FIIs bought shares worth ₹75,861.33 Cr and sold ₹69,555.96 Cr, leaving a net inflow",
