@@ -1,5 +1,67 @@
 [
   {
+    "slug": "hegam-stock-spotlight-2-dec-2026",
+    "title": "HEG Advanced Materials Surges 8.7% on 16.5x Volume",
+    "excerpt": "HEG Advanced Materials (HEGAM) surged 8.71% to ₹360.7 on 2 Dec 2026, extending a sharp rally on extraordinary trading interest. The stock closed well above its previous close of ₹331.8, with the move drawing unusual attention from the market.",
+    "category": "stock-spotlight",
+    "date": "2026-12-02T13:24:32+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "HEGAM",
+      "HEG Advanced Materials"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-it-falls-2-53-percent-as-85-of-124-stocks-decline",
+    "title": "Nifty IT Falls 2.53% as 85 of 124 Stocks Decline",
+    "excerpt": "Nifty IT tumbled 2.53% on 2 Dec 2026, with heavyweight stocks bearing the brunt of the sell-off even as smaller names showed relative resilience. The index closed at 32451.55, shedding 842.2 points from its previous close of 33293.75, a decline that was sharper than the average s",
+    "category": "sector-analysis",
+    "date": "2026-12-02T13:24:32+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty IT",
+      "Sector Analysis",
+      "IT",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-2-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 2 Dec 2026: Drops 0.98%",
+    "excerpt": "A broad sell-off dragged the Nifty 50 down 252.5 points, or 0.98%, to 25,640.75 on 2 Dec 2026, with technology shares doing the heaviest damage.",
+    "category": "daily-wrap",
+    "date": "2026-12-02T13:24:32+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Bearish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-buying-extends-to-10-sessions-with-604-06-cr-inflow-as-dii-selling-extends-to-3-sessions",
     "title": "FII Buying Extends to 10 Sessions with ₹604.06 Cr Inflow as DII Selling Extends to 3 Sessions",
     "excerpt": "Foreign investors kept their buying streak alive on 1 Dec 2026, but the pace slowed sharply as the Nifty 50 slipped.",
