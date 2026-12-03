@@ -1,5 +1,67 @@
 [
   {
+    "slug": "crompton-stock-spotlight-3-dec-2026",
+    "title": "Crompton Greaves Consumer Electricals Slumps 8.6% on 7.6x Volume, Slips Below 50-Day Average",
+    "excerpt": "Crompton Greaves Consumer Electricals crashed 8.61% on Wednesday as a sudden leadership exit rattled investors, sending the household appliances maker tumbling to within touching distance of its 52-week low. The stock closed at ₹193.57, down sharply from the previous close of ₹21",
+    "category": "stock-spotlight",
+    "date": "2026-12-03T15:39:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "CROMPTON",
+      "Crompton Greaves Consumer Electricals"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-psu-bank-falls-1-76-percent-as-12-of-12-stocks-decline",
+    "title": "Nifty PSU Bank Falls 1.76% as 12 of 12 Stocks Decline",
+    "excerpt": "The Nifty PSU Bank index fell 1.76% on 3 Dec 2026, closing at 9413.8, down 168.5 points from the previous close of 9582.3. The decline was broad-based: all 12 stocks in the NSE-listed universe declined, with no advancers or unchanged stocks, giving a breadth score of -100. For an",
+    "category": "sector-analysis",
+    "date": "2026-12-03T15:39:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty PSU Bank",
+      "Sector Analysis",
+      "PSU Bank",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-3-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 3 Dec 2026: Drops 0.08%",
+    "excerpt": "Healthcare stocks carried an otherwise subdued session, leaving the Nifty 50 almost unchanged while banks dragged the market lower. The index closed at 25,648.5, down 21.5 points or 0.08%. The Sensex slipped 0.41% to 83,289.12, and Nifty Bank fell 0.8% to 63,275.7. Nifty Fin Serv",
+    "category": "daily-wrap",
+    "date": "2026-12-03T15:39:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Mildly Bearish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-buying-extends-to-10-sessions-with-1-288-40-cr-inflow-as-diis-turn-buyers",
     "title": "FII Buying Extends to 10 Sessions with ₹1,288.40 Cr Inflow as DIIs Turn Buyers",
     "excerpt": "Foreign and domestic institutions together pumped ₹3,556.43 Cr into the cash market on 2 Dec 2026, even as the Nifty 50 slipped 0.86% to close at 25,670.",
