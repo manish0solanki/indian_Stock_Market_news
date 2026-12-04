@@ -1,5 +1,67 @@
 [
   {
+    "slug": "olaelec-stock-spotlight-4-dec-2026",
+    "title": "Ola Electric Mobility Surges 18.3% on 9.4x Volume",
+    "excerpt": "Ola Electric Mobility (OLAELEC) rose 18.27% to ₹34.11 on volume 9.4 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-04T15:39:13+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "OLAELEC",
+      "Ola Electric Mobility"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-private-bank-gains-1-44-percent-as-15-of-20-stocks-advance",
+    "title": "Nifty Private Bank Gains 1.44% as 15 of 20 Stocks Advance",
+    "excerpt": "Private banks rallied on 4 Dec 2026, but the advance was firmly led by the heavyweights rather than the wider pack. The Nifty Private Bank index closed at 31846.1, up 1.44% or 452.8 points from its previous close of 31393.3. The top ten stocks by market capitalisation averaged a ",
+    "category": "sector-analysis",
+    "date": "2026-12-04T15:39:13+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty Private Bank",
+      "Sector Analysis",
+      "Private Bank",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-4-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 4 Dec 2026: Gains 0.20%",
+    "excerpt": "Banks and software stocks carried the Nifty 50 to a modest gain on 4 Dec 2026, even as most shares across the market lost ground. The index closed at 25,698.9, up 50.4 points or 0.2%, while the Sensex rose 0.32% to 83,631. Nifty Bank outpaced the benchmark with a 1.33% rise to 64",
+    "category": "daily-wrap",
+    "date": "2026-12-04T15:39:13+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Mildly Bullish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "crompton-stock-spotlight-3-dec-2026",
     "title": "Crompton Greaves Consumer Electricals Slumps 8.6% on 7.6x Volume, Slips Below 50-Day Average",
     "excerpt": "Crompton Greaves Consumer Electricals crashed 8.61% on Wednesday as a sudden leadership exit rattled investors, sending the household appliances maker tumbling to within touching distance of its 52-week low. The stock closed at ₹193.57, down sharply from the previous close of ₹21",
