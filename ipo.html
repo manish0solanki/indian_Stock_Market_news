@@ -67,6 +67,8 @@ a{color:var(--accent2)}
 .gmp .gv small,.gmp .src{font-size:11.5px;color:var(--muted)}
 .gmp .src{width:100%;display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding-top:6px}
 .gmp .fire{letter-spacing:-2px}
+.gmp .lotpl{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--border);padding-top:6px;font-size:13px}
+.gmp .lotpl small{color:var(--muted);font-size:11.5px}.gmp .lotpl b{font-size:16px;white-space:nowrap}
 details.more{border-top:1px solid var(--border);padding-top:10px}
 details.more summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--accent2);list-style:none}
 details.more summary::-webkit-details-marker{display:none}
@@ -125,11 +127,11 @@ table.list tr:hover td{background:var(--hover)}
  <section id="current"><div class="grid" id="cards"><div class="empty">Loading IPOs…</div></div></section>
  <section id="listed" hidden>
   <div class="panel">
-   <div class="tablewrap"><table class="list"><thead><tr><th>Company</th><th>Type</th><th>Listed on</th><th class="r">Issue price</th><th class="r">Current price</th><th class="r">Gain / loss</th></tr></thead><tbody id="listedRows"></tbody></table></div>
+   <div class="tablewrap"><table class="list"><thead><tr><th>Company</th><th>Type</th><th>Listed on</th><th class="r">Issue price</th><th class="r">Current price</th><th class="r">Gain / loss</th><th class="r">Profit, 1 lot</th></tr></thead><tbody id="listedRows"></tbody></table></div>
    <div class="lcards" id="listedCards"></div>
   </div>
  </section>
- <p class="note">Data from NSE's public IPO pages, refreshed every 10 minutes during the day. Subscription figures are times subscribed for each investor category. Grey market premium (GMP) figures are taken from <a href="https://www.investorgain.com/report/ipo-gmp-live/331/" target="_blank" rel="noopener">InvestorGain</a> and credited to them; GMP is unofficial and does not predict the listing price. Est. listing = upper price band + GMP. This page is for information only and is not investment advice. Read the Red Herring Prospectus before applying.</p>
+ <p class="note">Data from NSE's public IPO pages, refreshed every 10 minutes during the day. Subscription figures are times subscribed for each investor category. Grey market premium (GMP) figures are taken from <a href="https://www.investorgain.com/report/ipo-gmp-live/331/" target="_blank" rel="noopener">InvestorGain</a> and credited to them; GMP is unofficial and does not predict the listing price. Est. listing = upper price band + GMP. Est. profit for 1 lot = GMP × lot size, before costs and only if you get an allotment. This page is for information only and is not investment advice. Read the Red Herring Prospectus before applying.</p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -183,7 +185,9 @@ function gmpRow(x){
  const main=v==null?'<b class="muted">No GMP yet</b>':'<b class="'+(v>0?'green':v<0?'red':'')+'">'+(v>0?'+':'')+inr(v)+(p!=null?' <small>('+pct(p)+')</small>':'')+'</b>';
  const range=v!=null&&num(g.low)!=null&&num(g.high)!=null&&(g.low||g.high)?'<small>Range '+inr(g.low)+' – '+inr(g.high)+'</small>':'';
  const est=num(g.est_listing)?'<span class="gv" style="text-align:right"><span class="muted" style="font-size:12px">Est. listing</span><b>'+inr(g.est_listing)+'</b></span>':'';
- return '<div class="gmp">'+head+main+range+'</span>'+est+
+ const lot=num(x.lot_size),per=v!=null&&lot?v*lot:null;
+ const lotRow=per==null?'':'<div class="lotpl"><span>Est. profit for 1 lot <small>('+lot.toLocaleString('en-IN')+' sh × '+(v>0?'+':v<0?'−':'')+inr(Math.abs(v))+' GMP)</small></span><b class="'+(per>0?'green':per<0?'red':'')+'">'+(per>0?'+':per<0?'−':'')+inr(Math.abs(per))+'</b></div>';
+ return '<div class="gmp">'+head+main+range+'</span>'+est+lotRow+
   '<div class="src"><span>Source: <a href="'+esc(url)+'" target="_blank" rel="noopener">InvestorGain ↗</a>'+(r?' · <span class="fire" title="InvestorGain rating">'+'🔥'.repeat(r)+'</span>':'')+'</span><span>'+(g.updated?'Updated '+esc(g.updated):'')+'</span></div></div>';
 }
 
@@ -231,9 +235,10 @@ function render(){
   '<div class="stat"><div class="l">Listed (120 days)</div><div class="v">'+listed.length+'</div><div class="s">'+(gains.length?pos+' of '+gains.length+' above issue price · avg '+pct(avg):'Prices loading…')+'</div></div>';
  $('cards').innerHTML=curF.length?curF.map(card).join(''):'<div class="empty">No '+(seg==='all'?'':seg+' ')+'IPOs open or announced right now.</div>';
  // Live quote, else the last close from NSE's daily bhavcopy (SME stocks are not in the live feed), labelled with its date.
- const row=x=>{const live=quotes[x.symbol],q=live??num(x.last_price),g=q&&x.issue_price?(q-x.issue_price)/x.issue_price*100:null;return{q,g,asOf:live==null&&q&&x.last_date?'close '+fmtDate(x.last_date):''}};
- $('listedRows').innerHTML=listedF.length?listedF.map(x=>{const {q,g,asOf}=row(x);return '<tr><td><b>'+esc(x.company)+'</b><div class="muted" style="font-size:12px">'+esc(x.symbol)+'</div></td><td>'+esc(x.segment)+'</td><td>'+esc(fmtDate(x.listing_date))+'</td><td class="r">'+inr(x.issue_price,2)+'</td><td class="r">'+(q?(asOf?inr(q,2)+'<div class="muted" style="font-size:11px">'+esc(asOf)+'</div>':'<a href="/stock-analysis.html?symbol='+encodeURIComponent(x.symbol)+'">'+inr(q,2)+'</a>'):'—')+'</td><td class="r">'+(g==null?'<span class="muted">—</span>':'<span class="chg '+(g>=0?'green':'red')+'">'+pct(g)+'</span>')+'</td></tr>'}).join(''):'<tr><td colspan="6" class="empty">No listings in the last 120 days.</td></tr>';
- $('listedCards').innerHTML=listedF.length?listedF.map(x=>{const {q,g,asOf}=row(x);return '<div class="lcard"><div><b>'+esc(x.company)+'</b><br><small>'+esc(x.segment)+' · listed '+esc(fmtDate(x.listing_date))+' · issue '+inr(x.issue_price,2)+'</small></div><div class="r"><b>'+(q?inr(q,2):'—')+'</b>'+(asOf?'<div class="muted" style="font-size:11px">'+esc(asOf)+'</div>':'<br>')+(g==null?'':'<span class="chg '+(g>=0?'green':'red')+'">'+pct(g)+'</span>')+'</div></div>'}).join(''):'<div class="empty">No listings in the last 120 days.</div>';
+ const row=x=>{const live=quotes[x.symbol],q=live??num(x.last_price),g=q&&x.issue_price?(q-x.issue_price)/x.issue_price*100:null,lot=num(x.lot_size),pl=q&&x.issue_price&&lot?(q-x.issue_price)*lot:null;return{q,g,pl,lot,asOf:live==null&&q&&x.last_date?'close '+fmtDate(x.last_date):''}};
+ const plTxt=(pl)=>pl==null?'<span class="muted">—</span>':'<span class="'+(pl>=0?'green':'red')+'" style="font-weight:700">'+(pl>0?'+':pl<0?'−':'')+inr(Math.abs(pl))+'</span>';
+ $('listedRows').innerHTML=listedF.length?listedF.map(x=>{const {q,g,pl,lot,asOf}=row(x);return '<tr><td><b>'+esc(x.company)+'</b><div class="muted" style="font-size:12px">'+esc(x.symbol)+'</div></td><td>'+esc(x.segment)+'</td><td>'+esc(fmtDate(x.listing_date))+'</td><td class="r">'+inr(x.issue_price,2)+'</td><td class="r">'+(q?(asOf?inr(q,2)+'<div class="muted" style="font-size:11px">'+esc(asOf)+'</div>':'<a href="/stock-analysis.html?symbol='+encodeURIComponent(x.symbol)+'">'+inr(q,2)+'</a>'):'—')+'</td><td class="r">'+(g==null?'<span class="muted">—</span>':'<span class="chg '+(g>=0?'green':'red')+'">'+pct(g)+'</span>')+'</td><td class="r">'+plTxt(pl)+(lot?'<div class="muted" style="font-size:11px">'+lot.toLocaleString('en-IN')+' sh</div>':'')+'</td></tr>'}).join(''):'<tr><td colspan="7" class="empty">No listings in the last 120 days.</td></tr>';
+ $('listedCards').innerHTML=listedF.length?listedF.map(x=>{const {q,g,pl,lot,asOf}=row(x);return '<div class="lcard"><div><b>'+esc(x.company)+'</b><br><small>'+esc(x.segment)+' · listed '+esc(fmtDate(x.listing_date))+' · issue '+inr(x.issue_price,2)+'</small></div><div class="r"><b>'+(q?inr(q,2):'—')+'</b>'+(asOf?'<div class="muted" style="font-size:11px">'+esc(asOf)+'</div>':'<br>')+(g==null?'':'<span class="chg '+(g>=0?'green':'red')+'">'+pct(g)+'</span>')+(pl==null?'':'<div style="font-size:12px;margin-top:2px">1 lot: '+plTxt(pl)+'</div>')+'</div></div>'}).join(''):'<div class="empty">No listings in the last 120 days.</div>';
 }
 
 async function load(){
