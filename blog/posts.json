@@ -1,5 +1,67 @@
 [
   {
+    "slug": "bbox-stock-spotlight-7-dec-2026",
+    "title": "Black Box Surges 14.3% on 11.4x Volume",
+    "excerpt": "Black Box (BBOX) rose 14.29% to ₹1,040.00 on volume 11.4 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-07T15:39:14+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "BBOX",
+      "Black Box"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-it-surges-4-50-percent-as-86-of-124-stocks-advance",
+    "title": "Nifty IT Surges 4.50% as 86 of 124 Stocks Advance",
+    "excerpt": "Nifty IT rose 4.50% (1,480.00 points) to 34,403.90. Across 124 listed IT stocks, 86 advanced and 37 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-07T15:39:14+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty IT",
+      "Sector Analysis",
+      "IT",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-7-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 7 Dec 2026: Gains 0.58%",
+    "excerpt": "Nifty 50 rose 149.20 points (0.58%) to close at 25,848.10, with 43 of 50 constituents advancing and 7 declining. IT was the strongest sector (+4.50%) and Realty the weakest (-2.45%).",
+    "category": "daily-wrap",
+    "date": "2026-12-07T15:39:14+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Bullish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-selling-resumes-with-456-31-cr-outflow-as-dii-buying-extends-to-second-straight-session",
     "title": "FII Selling Resumes with ₹456.31 Cr Outflow as DII Buying Extends to Second Straight Session",
     "excerpt": "Domestic institutions kept Indian equities afloat on 4 Dec 2026, absorbing a fresh round of foreign selling as the Nifty 50 edged up 0.2% to close at 25698.9.",
