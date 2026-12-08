@@ -1,5 +1,67 @@
 [
   {
+    "slug": "datapattns-stock-spotlight-8-dec-2026",
+    "title": "Data Patterns (India) Surges 9.5% on 8.4x Volume",
+    "excerpt": "Data Patterns (India) (DATAPATTNS) rose 9.50% to ₹4,807.00 on volume 8.4 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-08T15:39:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "DATAPATTNS",
+      "Data Patterns (India)"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-consumer-durables-jumps-2-04-percent-as-large-caps-lead-the-rally",
+    "title": "Nifty Consumer Durables Jumps 2.04% as Large Caps Lead the Rally",
+    "excerpt": "Nifty Consumer Durables rose 2.04% (782.75 points) to 39,106.70. Across 106 listed Consumer Durables stocks, 60 advanced and 46 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-08T15:39:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty Consumer Durables",
+      "Sector Analysis",
+      "Consumer Durables",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-8-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 8 Dec 2026: Ends Flat",
+    "excerpt": "Nifty 50 rose 10.00 points (0.04%) to close at 25,931.20, with 26 of 50 constituents advancing and 23 declining. Consumer Durables was the strongest sector (+2.04%) and Media the weakest (-1.04%).",
+    "category": "daily-wrap",
+    "date": "2026-12-08T15:39:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Neutral"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fiis-return-to-net-buying-with-683-64-cr-inflow-as-dii-buying-extends-to-third-straight-session",
     "title": "FIIs Return to Net Buying with ₹683.64 Cr Inflow as DII Buying Extends to Third Straight Session",
     "excerpt": "FIIs were net buyers of ₹683.64 Cr and DIIs net buyers of ₹3,344.60 Cr on 7 Dec 2026, a combined net inflow of ₹4,028.24 Cr.",
