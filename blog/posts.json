@@ -1,5 +1,67 @@
 [
   {
+    "slug": "sammaancap-stock-spotlight-9-dec-2026",
+    "title": "Sammaan Capital Surges 9.1% on 15.7x Volume, Reclaims 50-Day Average",
+    "excerpt": "Sammaan Capital (SAMMAANCAP) rose 9.14% to ₹130.00 on volume 15.7 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-09T15:39:18+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "SAMMAANCAP",
+      "Sammaan Capital"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-realty-falls-1-54-percent-as-large-caps-lead-the-decline",
+    "title": "Nifty Realty Falls 1.54% as Large Caps Lead the Decline",
+    "excerpt": "Nifty Realty fell 1.54% (14.65 points) to 939.30. Across 78 listed Realty stocks, 31 advanced and 45 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-09T15:39:18+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty Realty",
+      "Sector Analysis",
+      "Realty",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-9-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 9 Dec 2026: Drops 0.09%",
+    "excerpt": "Nifty 50 fell 23.95 points (0.09%) to close at 25,911.40, with 20 of 50 constituents advancing and 30 declining. IT was the strongest sector (+1.48%) and Consumer Durables the weakest (-1.72%).",
+    "category": "daily-wrap",
+    "date": "2026-12-09T15:39:18+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Mildly Bearish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-selling-resumes-with-10-230-39-cr-outflow-as-dii-buying-extends-to-fourth-straight-session",
     "title": "FII Selling Resumes with ₹10,230.39 Cr Outflow as DII Buying Extends to Fourth Straight Session",
     "excerpt": "FIIs were net sellers of ₹10,230.39 Cr and DIIs net buyers of ₹14,879.40 Cr on 8 Dec 2026, a combined net inflow of ₹4,649.01 Cr.",
