@@ -1,5 +1,26 @@
 [
   {
+    "slug": "fiis-return-to-net-buying-with-3-412-23-cr-inflow-as-diis-turn-sellers",
+    "title": "FIIs Return to Net Buying with ₹3,412.23 Cr Inflow as DIIs Turn Sellers",
+    "excerpt": "FIIs were net buyers of ₹3,412.23 Cr and DIIs net sellers of ₹654.44 Cr on 9 Dec 2026, a combined net inflow of ₹2,757.79 Cr.",
+    "category": "fiidii-flows",
+    "date": "2026-12-09T19:19:25+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "FII",
+      "DII",
+      "Institutional Flows",
+      "Nifty 50",
+      "Indian Stock Market"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-fii-dii-provisional"
+    ],
+    "bot": true
+  },
+  {
     "slug": "sammaancap-stock-spotlight-9-dec-2026",
     "title": "Sammaan Capital Surges 9.1% on 15.7x Volume, Reclaims 50-Day Average",
     "excerpt": "Sammaan Capital (SAMMAANCAP) rose 9.14% to ₹130.00 on volume 15.7 times its three-month average.",
