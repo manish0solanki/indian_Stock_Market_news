@@ -1,5 +1,67 @@
 [
   {
+    "slug": "trident-stock-spotlight-10-dec-2026",
+    "title": "Trident Surges 10.3% on 43.2x Volume",
+    "excerpt": "Trident (TRIDENT) rose 10.29% to ₹27.86 on volume 43.2 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-10T15:39:16+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "TRIDENT",
+      "Trident"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-media-falls-2-09-percent-as-33-of-55-stocks-decline",
+    "title": "Nifty Media Falls 2.09% as 33 of 55 Stocks Decline",
+    "excerpt": "Nifty Media fell 2.09% (35.05 points) to 1,643.80. Across 55 listed Media stocks, 19 advanced and 33 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-10T15:39:16+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty Media",
+      "Sector Analysis",
+      "Media",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-10-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 10 Dec 2026: Drops 0.93%",
+    "excerpt": "Nifty 50 fell 241.35 points (0.93%) to close at 25,722.00, with 12 of 50 constituents advancing and 38 declining. PSU Bank was the strongest sector (-0.12%) and Media the weakest (-2.09%).",
+    "category": "daily-wrap",
+    "date": "2026-12-10T15:39:16+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Bearish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fiis-return-to-net-buying-with-3-412-23-cr-inflow-as-diis-turn-sellers",
     "title": "FIIs Return to Net Buying with ₹3,412.23 Cr Inflow as DIIs Turn Sellers",
     "excerpt": "FIIs were net buyers of ₹3,412.23 Cr and DIIs net sellers of ₹654.44 Cr on 9 Dec 2026, a combined net inflow of ₹2,757.79 Cr.",
