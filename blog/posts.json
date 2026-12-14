@@ -1,5 +1,67 @@
 [
   {
+    "slug": "avantifeed-stock-spotlight-14-dec-2026",
+    "title": "Avanti Feeds Surges 10.4% on 53.1x Volume",
+    "excerpt": "Avanti Feeds (AVANTIFEED) rose 10.42% to ₹793.90 on volume 53.1 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-14T15:39:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "AVANTIFEED",
+      "Avanti Feeds"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-psu-bank-falls-2-85-percent-as-12-of-12-stocks-decline",
+    "title": "Nifty PSU Bank Falls 2.85% as 12 of 12 Stocks Decline",
+    "excerpt": "Nifty PSU Bank fell 2.85% (281.00 points) to 9,567.75. Across 12 listed PSU Bank stocks, 0 advanced and 12 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-14T15:39:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty PSU Bank",
+      "Sector Analysis",
+      "PSU Bank",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-14-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 14 Dec 2026: Drops 0.14%",
+    "excerpt": "Nifty 50 fell 35.95 points (0.14%) to close at 25,885.85, with 23 of 50 constituents advancing and 27 declining. Realty was the strongest sector (+1.47%) and PSU Bank the weakest (-2.85%).",
+    "category": "daily-wrap",
+    "date": "2026-12-14T15:39:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Mildly Bearish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-selling-resumes-with-444-45-cr-outflow-as-dii-buying-extends-to-second-straight-session",
     "title": "FII Selling Resumes with ₹444.45 Cr Outflow as DII Buying Extends to Second Straight Session",
     "excerpt": "FIIs were net sellers of ₹444.45 Cr and DIIs net buyers of ₹1,272.32 Cr on 11 Dec 2026, a combined net inflow of ₹827.87 Cr.",
