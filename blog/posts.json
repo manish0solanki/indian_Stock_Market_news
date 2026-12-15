@@ -1,5 +1,67 @@
 [
   {
+    "slug": "sjvn-stock-spotlight-15-dec-2026",
+    "title": "SJVN Surges 7.6% on 29.5x Volume, Reclaims 50-Day Average",
+    "excerpt": "SJVN (SJVN) rose 7.58% to ₹55.90 on volume 29.5 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-15T13:04:35+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "SJVN",
+      "SJVN"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-auto-gains-0-94-percent-as-large-caps-lead-the-rally",
+    "title": "Nifty Auto Gains 0.94% as Large Caps Lead the Rally",
+    "excerpt": "Nifty Auto rose 0.94% (269.05 points) to 28,944.80. Across 122 listed Auto stocks, 64 advanced and 56 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-15T13:04:35+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty Auto",
+      "Sector Analysis",
+      "Auto",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-15-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 15 Dec 2026: Ends Flat",
+    "excerpt": "Nifty 50 rose 6.30 points (0.02%) to close at 25,937.80, with 31 of 50 constituents advancing and 19 declining. Auto was the strongest sector (+0.94%) and Realty the weakest (-0.90%).",
+    "category": "daily-wrap",
+    "date": "2026-12-15T13:04:35+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Neutral"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fiis-return-to-net-buying-with-1-741-99-cr-inflow-as-dii-buying-extends-to-third-straight-session",
     "title": "FIIs Return to Net Buying with ₹1,741.99 Cr Inflow as DII Buying Extends to Third Straight Session",
     "excerpt": "FIIs were net buyers of ₹1,741.99 Cr and DIIs net buyers of ₹812.33 Cr on 14 Dec 2026, a combined net inflow of ₹2,554.32 Cr.",
