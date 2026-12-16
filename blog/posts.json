@@ -1,5 +1,67 @@
 [
   {
+    "slug": "mahabank-stock-spotlight-16-dec-2026",
+    "title": "Bank of Maharashtra Slumps 11.0% on 4.1x Volume",
+    "excerpt": "Bank of Maharashtra (MAHABANK) fell 10.98% to ₹92.81 on volume 4.1 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-16T10:13:42+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "MAHABANK",
+      "Bank of Maharashtra"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-it-falls-2-24-percent-as-83-of-124-stocks-decline",
+    "title": "Nifty IT Falls 2.24% as 83 of 124 Stocks Decline",
+    "excerpt": "Nifty IT fell 2.24% (759.70 points) to 33,107.35. Across 124 listed IT stocks, 39 advanced and 83 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-16T10:13:42+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty IT",
+      "Sector Analysis",
+      "IT",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-16-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 16 Dec 2026: Drops 0.54%",
+    "excerpt": "Nifty 50 fell 138.75 points (0.54%) to close at 25,761.85, with 20 of 50 constituents advancing and 30 declining. Metal was the strongest sector (+0.91%) and PSU Bank the weakest (-2.88%).",
+    "category": "daily-wrap",
+    "date": "2026-12-16T10:13:42+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Bearish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-buying-extends-to-2-sessions-with-1-068-20-cr-inflow-as-diis-turn-sellers",
     "title": "FII Buying Extends to 2 Sessions with ₹1,068.20 Cr Inflow as DIIs Turn Sellers",
     "excerpt": "FIIs were net buyers of ₹1,068.20 Cr and DIIs net sellers of ₹2,475.95 Cr on 15 Dec 2026, a combined net outflow of ₹1,407.75 Cr.",
