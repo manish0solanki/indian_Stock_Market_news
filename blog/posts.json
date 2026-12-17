@@ -1,5 +1,67 @@
 [
   {
+    "slug": "bls-stock-spotlight-17-dec-2026",
+    "title": "BLS International Services Surges 13.2% on 43.6x Volume",
+    "excerpt": "BLS International Services (BLS) rose 13.18% to ₹281.10 on volume 43.6 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-17T15:39:21+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "BLS",
+      "BLS International Services"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-pharma-gains-1-48-percent-as-78-of-121-stocks-advance",
+    "title": "Nifty Pharma Gains 1.48% as 78 of 121 Stocks Advance",
+    "excerpt": "Nifty Pharma rose 1.48% (456.70 points) to 31,264.75. Across 121 listed Pharma stocks, 78 advanced and 41 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-17T15:39:21+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty Pharma",
+      "Sector Analysis",
+      "Pharma",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-17-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 17 Dec 2026: Ends Flat",
+    "excerpt": "Nifty 50 fell 4.15 points (0.02%) to close at 25,662.55, with 20 of 50 constituents advancing and 29 declining. Pharma was the strongest sector (+1.48%) and IT the weakest (-1.81%).",
+    "category": "daily-wrap",
+    "date": "2026-12-17T15:39:21+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Neutral"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-buying-extends-to-3-sessions-with-1-984-41-cr-inflow-as-dii-selling-extends-to-2-sessions",
     "title": "FII Buying Extends to 3 Sessions with ₹1,984.41 Cr Inflow as DII Selling Extends to 2 Sessions",
     "excerpt": "FIIs were net buyers of ₹1,984.41 Cr and DIIs net sellers of ₹426.36 Cr on 16 Dec 2026, a combined net inflow of ₹1,558.05 Cr.",
