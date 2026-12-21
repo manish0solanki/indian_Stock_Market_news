@@ -1,5 +1,67 @@
 [
   {
+    "slug": "jswhl-stock-spotlight-21-dec-2026",
+    "title": "JSW Holdings Surges 20.0% on 55.6x Volume, Reclaims 50-Day Average",
+    "excerpt": "JSW Holdings (JSWHL) rose 19.99% to ₹12,658.00 on volume 55.6 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-21T15:39:25+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "JSWHL",
+      "JSW Holdings"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-psu-bank-slumps-4-39-percent-as-12-of-12-stocks-decline",
+    "title": "Nifty PSU Bank Slumps 4.39% as 12 of 12 Stocks Decline",
+    "excerpt": "Nifty PSU Bank fell 4.39% (420.55 points) to 9,154.55. Across 12 listed PSU Bank stocks, 0 advanced and 12 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-21T15:39:25+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty PSU Bank",
+      "Sector Analysis",
+      "PSU Bank",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-21-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 21 Dec 2026: Drops 0.68%",
+    "excerpt": "Nifty 50 fell 174.85 points (0.68%) to close at 25,553.70, with 13 of 50 constituents advancing and 37 declining. IT was the strongest sector (-0.08%) and PSU Bank the weakest (-4.39%).",
+    "category": "daily-wrap",
+    "date": "2026-12-21T15:39:25+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Bearish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-buying-extends-to-5-sessions-with-4-126-17-cr-inflow-as-diis-turn-sellers",
     "title": "FII Buying Extends to 5 Sessions with ₹4,126.17 Cr Inflow as DIIs Turn Sellers",
     "excerpt": "FIIs were net buyers of ₹4,126.17 Cr and DIIs net sellers of ₹150.79 Cr on 18 Dec 2026, a combined net inflow of ₹3,975.38 Cr.",
