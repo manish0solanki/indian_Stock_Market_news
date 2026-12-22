@@ -1,5 +1,67 @@
 [
   {
+    "slug": "sci-stock-spotlight-22-dec-2026",
+    "title": "Shipping Corporation Of India Surges 12.1% on 40.8x Volume",
+    "excerpt": "Shipping Corporation Of India (SCI) rose 12.06% to ₹231.20 on volume 40.8 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-22T15:39:24+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "SCI",
+      "Shipping Corporation Of India"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-media-falls-2-22-percent-as-33-of-55-stocks-decline",
+    "title": "Nifty Media Falls 2.22% as 33 of 55 Stocks Decline",
+    "excerpt": "Nifty Media fell 2.22% (36.05 points) to 1,585.50. Across 55 listed Media stocks, 20 advanced and 33 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-22T15:39:24+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty Media",
+      "Sector Analysis",
+      "Media",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-22-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 22 Dec 2026: Drops 0.45%",
+    "excerpt": "Nifty 50 fell 116.25 points (0.45%) to close at 25,446.30, with 13 of 50 constituents advancing and 37 declining. Pharma was the strongest sector (+0.56%) and Media the weakest (-2.22%).",
+    "category": "daily-wrap",
+    "date": "2026-12-22T15:39:24+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Mildly Bearish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-selling-resumes-with-9-429-67-cr-outflow-as-diis-turn-buyers",
     "title": "FII Selling Resumes with ₹9,429.67 Cr Outflow as DIIs Turn Buyers",
     "excerpt": "FIIs were net sellers of ₹9,429.67 Cr and DIIs net buyers of ₹7,654.64 Cr on 21 Dec 2026, a combined net outflow of ₹1,775.03 Cr.",
