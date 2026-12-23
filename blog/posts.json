@@ -1,5 +1,26 @@
 [
   {
+    "slug": "fiis-return-to-net-buying-with-14-33-cr-inflow-as-dii-buying-extends-to-third-straight-session",
+    "title": "FIIs Return to Net Buying with ₹14.33 Cr Inflow as DII Buying Extends to Third Straight Session",
+    "excerpt": "FIIs were net buyers of ₹14.33 Cr and DIIs net buyers of ₹160.50 Cr on 23 Dec 2026, a combined net inflow of ₹174.83 Cr.",
+    "category": "fiidii-flows",
+    "date": "2026-12-23T19:19:18+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "FII",
+      "DII",
+      "Institutional Flows",
+      "Nifty 50",
+      "Indian Stock Market"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-fii-dii-provisional"
+    ],
+    "bot": true
+  },
+  {
     "slug": "jbma-stock-spotlight-23-dec-2026",
     "title": "JBM Auto Surges 20.0% on 65.0x Volume, Reclaims 50-Day Average",
     "excerpt": "JBM Auto (JBMA) rose 19.99% to ₹492.45 on volume 65.0 times its three-month average.",
