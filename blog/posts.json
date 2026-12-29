@@ -1,5 +1,67 @@
 [
   {
+    "slug": "shreejispg-stock-spotlight-29-dec-2026",
+    "title": "Shreeji Shipping Global Slumps 10.0% on 4.0x Volume",
+    "excerpt": "Shreeji Shipping Global (SHREEJISPG) fell 10.00% to ₹760.05 on volume 4.0 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-29T15:39:20+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "SHREEJISPG",
+      "Shreeji Shipping Global"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-psu-bank-falls-1-78-percent-as-11-of-12-stocks-decline",
+    "title": "Nifty PSU Bank Falls 1.78% as 11 of 12 Stocks Decline",
+    "excerpt": "Nifty PSU Bank fell 1.78% (164.95 points) to 9,097.05. Across 12 listed PSU Bank stocks, 1 advanced and 11 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-29T15:39:20+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty PSU Bank",
+      "Sector Analysis",
+      "PSU Bank",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-29-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 29 Dec 2026: Drops 0.66%",
+    "excerpt": "Nifty 50 fell 167.20 points (0.66%) to close at 25,223.45, with 13 of 50 constituents advancing and 37 declining. Pharma was the strongest sector (+0.30%) and PSU Bank the weakest (-1.78%).",
+    "category": "daily-wrap",
+    "date": "2026-12-29T15:39:20+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Bearish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fiis-return-to-net-buying-with-1-297-94-cr-inflow-as-diis-turn-sellers",
     "title": "FIIs Return to Net Buying with ₹1,297.94 Cr Inflow as DIIs Turn Sellers",
     "excerpt": "FIIs were net buyers of ₹1,297.94 Cr and DIIs net sellers of ₹441.85 Cr on 28 Dec 2026, a combined net inflow of ₹856.09 Cr.",
