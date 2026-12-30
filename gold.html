@@ -68,6 +68,16 @@ table.h td.n{text-align:right}
 .scroll{overflow-x:auto}
 .note{font-size:12px;color:var(--dim);margin-top:14px;line-height:1.55}
 table.h.bt td{white-space:normal}table.h.bt td.n{white-space:nowrap}
+/* live chart (gold-chart.js) */
+.gc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.gc-head h2{margin:0}
+.gc-tfs{display:flex;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px}
+.gc-tfs button{border:0;background:none;color:var(--muted);font:700 12.5px Inter,sans-serif;padding:6px 10px;border-radius:8px;cursor:pointer}
+.gc-tfs button.on{background:var(--accent);color:#fff}
+.gc-box{position:relative;height:clamp(300px,52vh,480px)}.gc-chart{position:absolute;inset:0}
+.gc-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:13px;background:var(--surface)}
+.gc-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--muted);margin-top:8px;align-items:center}
+.gc-legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}.gc-legend i.dash{height:0;border-top:2px dashed}
+.gc-live{margin-left:auto;font-weight:700}.gc-live.on{color:var(--green)}.gc-live.off{color:var(--red)}
 @media (max-width:900px){.grid,.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="/site-header.css">
@@ -87,6 +97,8 @@ table.h.bt td{white-space:normal}table.h.bt td.n{white-space:nowrap}
   </div>
   <div><svg class="spark" id="spark" viewBox="0 0 300 90" preserveAspectRatio="none" aria-label="Gold price, last 48 hours"></svg><div class="meta" style="justify-content:space-between"><span>48 hours ago</span><span>now</span></div></div>
  </section>
+
+ <section class="card" id="goldChart" style="margin-top:14px"></section>
 
  <div class="grid">
   <div class="col">
@@ -113,6 +125,8 @@ table.h.bt td{white-space:normal}table.h.bt td.n{white-space:nowrap}
  <p class="note">Prices: Binance XAUUSDT perpetual (gold price in US dollars, trades round the clock) and COMEX gold futures for the daily history; US dollar index, US 10-year yield and USD/INR from Yahoo Finance; refreshed every 15 minutes. Gold in ₹ is calculated from the international price (1 troy ounce = 31.1035 g), not a quote from MCX or a jeweller. <b>Important for Indian residents:</b> RBI's Liberalised Remittance Scheme does not allow sending money abroad for margin trading, so trading XAUUSDT perpetuals on foreign exchanges with real money is not permitted; in India, gold can be traded on MCX (Gold, Gold Mini, Gold Petal) or held through gold ETFs. For information and learning only, not investment advice.</p>
 </main>
 
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="/gold-chart.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const sb=window.supabase.createClient(MP_CONFIG.supabaseUrl,MP_CONFIG.supabaseKey);
@@ -235,6 +249,14 @@ async function load(){
  S=data.data;await loadEvents();render();
  if(admin){const {data:T,error:e}=await sb.rpc('gold_trend');if(!e&&T){$('trendCard').hidden=false;$('trendBody').innerHTML=trendHtml(T)}}
 }
+// Live price from the chart's stream: update the big price and the 24h-range dot between 15-minute refreshes.
+document.addEventListener('gold:tick',(e)=>{
+ const p=num(e.detail&&e.detail.price);if(!p||!S)return;
+ S.xau.price=p;if(num(S.xau.open))S.xau.chgPct=(p/S.xau.open-1)*100;if(num(S.xau.high)&&p>S.xau.high)S.xau.high=p;if(num(S.xau.low)&&p<S.xau.low)S.xau.low=p;
+ const x=S.xau;$('price').innerHTML=usd(p)+`<small class="${tone(x.chgPct)}">${pct(x.chgPct)} 24h</small>`;
+ const d=document.querySelector('#range .dot');if(d&&x.high>x.low)d.style.left=Math.max(0,Math.min(100,(p-x.low)/(x.high-x.low)*100))+'%';
+});
+if(window.mpGoldChart)window.mpGoldChart.mount($('goldChart'));
 (async()=>{
  try{const {data}=await sb.rpc('mp_is_platform_admin');admin=data===true}catch(e){admin=false}
  await load();
