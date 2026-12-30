@@ -297,6 +297,20 @@
 - Written with the **Moonshot (Kimi) API** from the day's market data, capped at 500 output tokens per post. Every number in the AI text must match the data, otherwise the post uses a plain template (see [Blog generator](#-blog-generator)).
 - 🔊 **Listen** button on every article. It reads only the article text, using the browser's built-in speech engine with an Indian English voice where available.
 
+### 🟡 Gold desk (`gold.html`, `supabase/gold.sql`, `supabase/functions/gold-refresh`)
+- **Price:** XAU/USDT price (Binance perpetual) with 24h change, high and low, where the price sits in the day's range, a 48-hour chart and the 52-week range.
+- **Step-by-step read:** five steps written in plain words.
+  1. The trend: price vs the 20- and 50-day averages and the 20-day high / low.
+  2. A typical day's move (ATR 14) and how much of it today has already used.
+  3. The US dollar today, and how closely gold has followed it over 60 days.
+  4. The next big US release.
+  5. The perpetual's funding cost.
+- **Side panels:** gold in ₹ per 10 g (international price, with India's 6% import duty, and with 3% GST on top); what moves gold (dollar index, US 10-year yield, USD/INR, each with its 60-day link to gold); gold's sessions in IST, adjusted for daylight saving, marking the one that is open; US events for the next 10 days from `econ_events`; and the backtest summary.
+- **Data:** the `gold-refresh` Edge Function (pg_cron `gold-refresh`, every 15 minutes) writes the public `gold_snapshot`. Sources: Binance `fapi` XAUUSDT ticker, funding and hourly bars; Yahoo `GC=F` daily bars (Yahoo reports the day still trading with open / high / low of 0, which are replaced by the close); `DX-Y.NYB`, `^TNX` and `INR=X`.
+- **Backtest (Aug 2024 – Dec 2026, hourly COMEX gold, 0.14% round-trip costs):** London-open breakout of the Asian range −0.10R a trade (474 trades); previous-day breakout with the trend −0.02 to −0.05R; fading or following big spikes −0.34R to 0.00R; daily 20-day breakout +0.72R on only 18 trades, while holding gold did better (+45% vs +32%). So the page shows the trend and the day's likely range, not intraday calls.
+- **Daily trend signal (platform admin only, paper):** COMEX close above the previous 20 days' high → long, below the 20-day low → short; stop 2 × ATR(14); exit when the day trades through the stop or closes beyond the opposite 10-day level. Checked once a day; admins get bell alerts on open / close. The first run rebuilt the last year as `replay` rows (shown, not counted). Data: `gold_trend_trades`, `gold_trend_state`, `gold_trend()`.
+- **Note on the page:** RBI's LRS does not allow Indian residents to send money abroad for margin trading, so XAUUSDT perpetuals on foreign exchanges are information only; in India gold trades on MCX or through gold ETFs.
+
 ### 🪙 Crypto (`crypto-signals.html`)
 - Crypto **paper-trading bot**:
   - signals with confidence scores
@@ -388,6 +402,7 @@ The whole site can run under another firm's name, for demos to prospects or for 
 | `index-refresh` | every minute + every 30 s | Indian indices every minute. Global markets, US futures, Asian and European indices, VIX, US yields, currencies, commodities and crypto every 30 seconds (`?fast=1`, Yahoo batch quotes), with last trade times added every 5 minutes (`index_quotes`) |
 | `sector-refresh` | every 3 min | Sector indices and ~2,600 stock quotes (`sector_index_quotes`, `stock_quotes`) |
 | `options-signals` | every 15 min, 04:00–09:45 Mon–Fri | Options Paper Desk: opens, marks and closes paper debit spreads from the scanner's F&O signals |
+| `gold-refresh` | every 15 min | Gold desk: XAUUSDT price, COMEX daily history, dollar / yields / USD/INR, gold in ₹; daily paper trend signal (admin) |
 | `expiry-reversal` | every min, 06:00–09:59 Mon–Fri (not holidays) | Expiry-day ₹10 option reversal: watches, opens, marks and closes the day's one paper trade |
 | `swing-bars-archive` | 11:15 and 16:15 Mon–Sat | Copies the signal scanner's daily bars into `stock_price_history` (`archive_swing_bars()`) for the sector trade test |
 | `premarket-brief`, `premarket-brief-2` | 02:15 and 03:20 Mon–Fri (7:45 and 8:50 AM IST) | Builds the pre-market brief (`premarket_brief`) |
@@ -465,6 +480,7 @@ NSE (quotes, event calendar, corporate actions, integrated-filing XBRL results, 
 ├── notify.js                Notifications bell in the header (all pages)
 ├── picks-export.js          Festive picks downloads: poster/story PNG and PDF report
 ├── fno.html/.js              F&O option chain, PCR, max pain
+├── gold.html                 Gold desk (XAU/USDT): trend, expected range, drivers, gold in ₹, sessions, US events
 ├── fno-range.js              F&O: weekly expected range (straddle × 1.5) and target check
 ├── admin-news.html, admin-health.js   Admin Panel: news moderation and the data health tab
 ├── options-desk.js/.css     Options Paper Desk (platform admin): the Signals page's admin-only Options tab and admin-options.html

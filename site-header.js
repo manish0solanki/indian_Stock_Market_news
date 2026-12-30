@@ -37,6 +37,7 @@
     ['Calculators', '/calculators.html', function (p) { return p.indexOf('/calculators') === 0; }],
     ['Events', '/events.html', function (p) { return p.indexOf('/events') === 0; }],
     ['Crypto', '/crypto-signals.html', function (p) { return p.indexOf('/crypto-signals') === 0; }],
+    ['Gold', '/gold.html', function (p) { return p.indexOf('/gold') === 0; }],
     ['Blog', '/blog/', function (p) { return p.indexOf('/blog') === 0; }],
   ];
   var ICON = {
