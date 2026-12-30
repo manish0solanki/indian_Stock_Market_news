@@ -8,7 +8,11 @@
   'use strict';
   if (window.mpGoldChart) return;
   const REST = 'https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT';
-  const WS = 'wss://fstream.binance.com/ws/xauusdt@kline_';
+  // Binance moved USD-M futures market streams to /market/ (the old /ws/ path connects but sends nothing).
+  // Combined stream: the candle for the timeframe plus every trade, so the last candle moves tick by tick.
+  const WS = (tf) => `wss://fstream.binance.com/market/stream?streams=xauusdt@kline_${tf}/xauusdt@aggTrade`;
+  const BYBIT = 'wss://stream.bybit.com/v5/public/linear';
+  const BYBIT_TF = { '1m': '1', '5m': '5', '15m': '15', '1h': '60', '4h': '240', '1d': 'D' };
   const TFS = [['1m', '1m'], ['5m', '5m'], ['15m', '15m'], ['1h', '1h'], ['4h', '4h'], ['1d', '1D']];
   const IST = 19800; // the chart has no time zones: shift UTC seconds so the axis reads IST
   const store = { get: (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } } };
@@ -121,37 +125,82 @@
       }
       connect();
     }
+    // Live feed: Binance first; if it sends nothing for 10 s, Bybit's XAUUSDT perpetual; if that is quiet too, poll
+    // Binance's REST candles every 5 s. "● live" shows only once ticks arrive.
+    let feed = 'binance', lastMsg = 0, poller = null, watchdog = null, connectAt = 0;
+    const STEPS = { '1m': 60, '5m': 300, '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400 };
+    function setLive(t, cls) { live.textContent = t; live.className = 'gc-live' + (cls ? ' ' + cls : ''); }
+    function apply(bar) {
+      const last = rows[rows.length - 1];
+      let isNew = false;
+      if (last && bar.time === last.time) rows[rows.length - 1] = bar;
+      else if (!last || bar.time > last.time) { rows.push(bar); isNew = true; }
+      else return;
+      candles.update(bar); countdown(); tickEma(isNew);
+      lastMsg = Date.now();
+      setLive('● live' + (feed === 'binance' ? '' : feed === 'bybit' ? ' (Bybit)' : ' (every 5 s)'), 'on');
+      document.dispatchEvent(new CustomEvent('gold:tick', { detail: { price: bar.close } }));
+    }
+    // A trade: move the current candle's close (and high / low), or start the next candle if the trade is past it.
+    function trade(price, ms) {
+      const last = rows[rows.length - 1]; if (!last || !(price > 0)) return;
+      const step = STEPS[tf], t = Math.floor(ms / 1000 / step) * step + IST;
+      if (t < last.time) return;
+      if (t === last.time) apply({ time: t, open: last.open, high: Math.max(last.high, price), low: Math.min(last.low, price), close: price });
+      else apply({ time: t, open: price, high: price, low: price, close: price });
+    }
+    function stopFeeds() {
+      if (ws) { ws.onclose = null; ws.onmessage = null; try { ws.close(); } catch (e) { /* ignore */ } ws = null; }
+      if (poller) { clearInterval(poller); poller = null; }
+    }
     function connect() {
       if (ws && wsTf === tf && ws.readyState <= 1) return;
-      if (ws) { ws.onclose = null; ws.close(); }
-      wsTf = tf;
-      try { ws = new WebSocket(WS + tf); } catch (e) { return; }
-      ws.onopen = () => { retry = 0; live.textContent = '● live'; live.className = 'gc-live on'; };
+      stopFeeds();
+      wsTf = tf; lastMsg = 0; connectAt = Date.now();
+      if (feed === 'poll') { startPoll(); return; }
+      try { ws = new WebSocket(feed === 'binance' ? WS(tf) : BYBIT); } catch (e) { fallback(); return; }
+      setLive('connecting…');
+      ws.onopen = () => {
+        retry = 0;
+        if (feed === 'bybit') ws.send(JSON.stringify({ op: 'subscribe', args: ['kline.' + BYBIT_TF[tf] + '.XAUUSDT', 'publicTrade.XAUUSDT'] }));
+      };
       ws.onmessage = (ev) => {
         let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
-        const k = m && m.k; if (!k || k.i !== tf) return;
-        const bar = { time: Math.floor(k.t / 1000) + IST, open: +k.o, high: +k.h, low: +k.l, close: +k.c };
-        const last = rows[rows.length - 1];
-        let isNew = false;
-        if (last && bar.time === last.time) rows[rows.length - 1] = bar;
-        else if (!last || bar.time > last.time) { rows.push(bar); isNew = true; }
-        else return;
-        candles.update(bar);
-        countdown();
-        tickEma(isNew);
-        document.dispatchEvent(new CustomEvent('gold:tick', { detail: { price: bar.close } }));
+        if (feed === 'binance') {
+          const d = m && m.data; if (!d) return;
+          if (d.e === 'kline' && d.k && d.k.i === tf) { const k = d.k; apply({ time: Math.floor(k.t / 1000) + IST, open: +k.o, high: +k.h, low: +k.l, close: +k.c }); }
+          else if (d.e === 'aggTrade') trade(+d.p, +d.T);
+        } else {
+          const topic = m && m.topic || '';
+          if (topic.startsWith('kline.') && Array.isArray(m.data)) m.data.forEach((k) => apply({ time: Math.floor(+k.start / 1000) + IST, open: +k.open, high: +k.high, low: +k.low, close: +k.close }));
+          else if (topic.startsWith('publicTrade.') && Array.isArray(m.data)) m.data.forEach((x) => trade(+x.p, +x.T));
+        }
       };
       ws.onclose = () => {
-        live.textContent = 'reconnecting…'; live.className = 'gc-live';
+        setLive('reconnecting…');
         const wait = Math.min(30000, 1000 * Math.pow(2, retry++));
         setTimeout(() => { if (!document.hidden) connect(); }, wait);
       };
     }
+    function fallback() { feed = feed === 'binance' ? 'bybit' : 'poll'; stopFeeds(); retry = 0; connect(); }
+    function startPoll() {
+      const tick = async () => {
+        try { const d = await (await fetch(REST + '&interval=' + tf + '&limit=2')).json(); if (Array.isArray(d)) d.forEach((k) => apply(toBar(k))); }
+        catch (e) { setLive('offline', 'off'); }
+      };
+      tick(); poller = setInterval(() => { if (!document.hidden) tick(); }, 5000);
+    }
+    // Watchdog: a feed that is open but silent for 10 s is treated as dead.
+    watchdog = setInterval(() => {
+      if (document.hidden || feed === 'poll' || !rows.length) return;
+      if (!lastMsg && connectAt && Date.now() - connectAt > 10000) fallback();      // never sent anything
+      else if (lastMsg && Date.now() - lastMsg > 15000) fallback();                  // went quiet
+    }, 2000);
     host.querySelector('.gc-tfs').addEventListener('click', (e) => {
       const b = e.target.closest('[data-tf]'); if (!b || b.dataset.tf === tf) return;
       tf = b.dataset.tf; store.set('mp-gold-tf', tf); load();
     });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && (!ws || ws.readyState > 1)) connect(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && feed !== 'poll' && (!ws || ws.readyState > 1)) connect(); });
     load(); levels();
     setInterval(levels, 30 * 60e3);
     return { reload: load };
