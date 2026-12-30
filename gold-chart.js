@@ -2,7 +2,7 @@
    WebSocket (no key, straight from the browser), drawn with TradingView's Lightweight Charts.
    Timeframes 1m · 5m · 15m · 1h · 4h · 1D (remembered). Overlays: 20 and 50 EMA of the chosen timeframe; the 20-day
    high and low; today's typical range (today's open ± half the 14-day average daily range), from XAUUSDT daily bars.
-   Times are shown in IST. Each tick fires a 'gold:tick' event ({ price }) so the page can update its price.
+   A countdown under the price label shows the time left in the current candle. Times are shown in IST. Each tick fires a 'gold:tick' event ({ price }) so the page can update its price.
    window.mpGoldChart.mount(hostElement). */
 (function () {
   'use strict';
@@ -29,7 +29,7 @@
     host.innerHTML = `
       <div class="gc-head"><h2>Live chart <small>XAU/USDT · Binance · IST</small></h2>
         <div class="gc-tfs" role="tablist">${TFS.map(([v, l]) => `<button type="button" data-tf="${v}">${l}</button>`).join('')}</div></div>
-      <div class="gc-box"><div class="gc-chart"></div><div class="gc-msg" hidden></div></div>
+      <div class="gc-box"><div class="gc-chart"></div><div class="gc-cd" hidden></div><div class="gc-msg" hidden></div></div>
       <div class="gc-legend"><span><i style="background:#f5c451"></i>20 EMA</span><span><i style="background:#818cf8"></i>50 EMA</span><span><i class="dash" style="border-color:#2fd27f"></i>20-day high</span><span><i class="dash" style="border-color:#ff5d6c"></i>20-day low</span><span><i class="dash" style="border-color:#a3aec6"></i>Today's typical range</span><span class="gc-live" data-gc="live">connecting…</span></div>`;
     const box = host.querySelector('.gc-chart'), msg = host.querySelector('.gc-msg'), live = host.querySelector('[data-gc="live"]');
     if (!window.LightweightCharts) { msg.hidden = false; msg.textContent = 'The chart library could not load. Refresh to try again.'; return; }
@@ -49,6 +49,30 @@
     let rows = [], ws = null, wsTf = null, retry = 0, lines = [];
 
     function setMsg(t) { msg.hidden = !t; msg.textContent = t || ''; }
+    // Candle countdown, like TradingView: time left in the current candle, under the price label on the right axis.
+    // Binance candles are aligned to UTC (4h at 00/04/08... UTC, 1D at 00:00 UTC = 5:30 AM IST).
+    const STEP = { '1m': 60, '5m': 300, '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400 };
+    const cd = host.querySelector('.gc-cd');
+    function countdown() {
+      const last = rows[rows.length - 1];
+      if (!last || msg.hidden === false) { cd.hidden = true; return; }
+      const step = STEP[tf], now = Date.now() / 1000;
+      let left = Math.max(0, Math.ceil(step - (now % step)));
+      if (left >= step) left = 0;
+      const h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), sec = left % 60, p2 = (x) => String(x).padStart(2, '0');
+      cd.textContent = (h ? h + ':' + p2(m) : p2(m)) + ':' + p2(sec);
+      const y = candles.priceToCoordinate(last.close);
+      const w = chart.priceScale('right').width();
+      if (y === null || !w || y < 0 || y > box.clientHeight - 10) { cd.hidden = true; return; }
+      cd.hidden = false;
+      cd.style.top = Math.round(y + 11) + 'px';
+      cd.style.width = w + 'px';
+      cd.style.background = last.close >= last.open ? '#2fd27f' : '#ff5d6c';
+      cd.style.color = last.close >= last.open ? '#04130b' : '#fff';
+      cd.title = 'Time left in this ' + tf + ' candle';
+    }
+    setInterval(countdown, 1000);
+    chart.timeScale().subscribeVisibleLogicalRangeChange(() => requestAnimationFrame(countdown));
     let v20 = [], v50 = [];
     function redrawEma() { v20 = emaOf(rows, 20); v50 = emaOf(rows, 50); e20.setData(v20); e50.setData(v50); }
     // Update only the last EMA point from the one before it, so the live lines continue the full history's values.
@@ -86,6 +110,7 @@
         rows = d.map(toBar);
         candles.setData(rows); redrawEma();
         chart.timeScale().fitContent();
+        requestAnimationFrame(countdown);
         if (rows.length > 150) chart.timeScale().setVisibleLogicalRange({ from: rows.length - 150, to: rows.length + 3 });
         setMsg('');
         document.dispatchEvent(new CustomEvent('gold:tick', { detail: { price: rows[rows.length - 1].close } }));
@@ -112,6 +137,7 @@
         else if (!last || bar.time > last.time) { rows.push(bar); isNew = true; }
         else return;
         candles.update(bar);
+        countdown();
         tickEma(isNew);
         document.dispatchEvent(new CustomEvent('gold:tick', { detail: { price: bar.close } }));
       };
