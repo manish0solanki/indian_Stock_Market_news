@@ -3,6 +3,8 @@
    Timeframes 1m · 5m · 15m · 1h · 4h · 1D (remembered). Overlays: 20 and 50 EMA of the chosen timeframe; the 20-day
    high and low; today's typical range (today's open ± half the 14-day average daily range), from XAUUSDT daily bars.
    A countdown under the price label shows the time left in the current candle. Times are shown in IST. Each tick fires a 'gold:tick' event ({ price }) so the page can update its price.
+   Price-action layers from gold-smc.js (market structure, order blocks, fair value gaps, equal highs / lows, premium /
+   discount, trend by timeframe) can be switched on and off; the 20 EMA is blue while rising and red while falling.
    window.mpGoldChart.mount(hostElement). */
 (function () {
   'use strict';
@@ -23,7 +25,9 @@
     const m = 2 / (n + 1); let v = null;
     return rows.map((r) => { v = v === null ? r.close : r.close * m + v * (1 - m); return { time: r.time, value: v }; });
   }
-  const toBar = (k) => ({ time: Math.floor(k[0] / 1000) + IST, open: +k[1], high: +k[2], low: +k[3], close: +k[4] });
+  const toBar = (k) => ({ time: Math.floor(k[0] / 1000) + IST, open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] });
+  // Price-action layers (gold-smc.js) and their defaults; the choice is remembered.
+  const LAYERS = [['structure', 'Structure (BOS / CHoCH)', true], ['ob', 'Order blocks', true], ['fvg', 'Fair value gaps', false], ['eq', 'EQH / EQL', false], ['pd', 'Premium / discount', false], ['mtf', 'Trend by timeframe', true]];
 
   function mount(host) {
     if (!host || host.dataset.gcMounted) return;
@@ -33,8 +37,10 @@
     host.innerHTML = `
       <div class="gc-head"><h2>Live chart <small>XAU/USDT · Binance · IST</small></h2>
         <div class="gc-tfs" role="tablist">${TFS.map(([v, l]) => `<button type="button" data-tf="${v}">${l}</button>`).join('')}</div></div>
+      <div class="gc-layers" role="group" aria-label="Chart layers">${LAYERS.map(([k, l]) => `<button type="button" data-layer="${k}">${l}</button>`).join('')}</div>
+      <div class="gc-mtf" data-gc="mtf" hidden></div>
       <div class="gc-box"><div class="gc-chart"></div><div class="gc-cd" hidden></div><div class="gc-msg" hidden></div></div>
-      <div class="gc-legend"><span><i style="background:#f5c451"></i>20 EMA</span><span><i style="background:#818cf8"></i>50 EMA</span><span><i class="dash" style="border-color:#2fd27f"></i>20-day high</span><span><i class="dash" style="border-color:#ff5d6c"></i>20-day low</span><span><i class="dash" style="border-color:#a3aec6"></i>Today's typical range</span><span class="gc-live" data-gc="live">connecting…</span></div>`;
+      <div class="gc-legend"><span><i style="background:linear-gradient(90deg,#2962ff 50%,#ff5d6c 50%)"></i>20 EMA (blue rising, red falling)</span><span><i style="background:#818cf8"></i>50 EMA</span><span><i class="dash" style="border-color:#2fd27f"></i>20-day high</span><span><i class="dash" style="border-color:#ff5d6c"></i>20-day low</span><span><i class="dash" style="border-color:#a3aec6"></i>Today's typical range</span><span class="gc-live" data-gc="live">connecting…</span></div>`;
     const box = host.querySelector('.gc-chart'), msg = host.querySelector('.gc-msg'), live = host.querySelector('[data-gc="live"]');
     if (!window.LightweightCharts) { msg.hidden = false; msg.textContent = 'The chart library could not load. Refresh to try again.'; return; }
     const LC = window.LightweightCharts;
@@ -48,7 +54,7 @@
       localization: { priceFormatter: (p) => p.toFixed(2) },
     });
     const candles = chart.addCandlestickSeries({ upColor: '#2fd27f', downColor: '#ff5d6c', wickUpColor: '#2fd27f', wickDownColor: '#ff5d6c', borderVisible: false });
-    const e20 = chart.addLineSeries({ color: '#f5c451', lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+    const e20 = chart.addLineSeries({ color: '#2962ff', lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
     const e50 = chart.addLineSeries({ color: '#818cf8', lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
     let rows = [], ws = null, wsTf = null, retry = 0, lines = [];
 
@@ -75,10 +81,33 @@
       cd.style.color = last.close >= last.open ? '#04130b' : '#fff';
       cd.title = 'Time left in this ' + tf + ' candle';
     }
+    // Price-action layers (gold-smc.js): computed on the loaded candles, redrawn when a candle closes or a layer changes.
+    const SMC = window.mpGoldSMC, ov = SMC ? SMC.overlay(chart, candles) : null;
+    let on = {}; try { on = JSON.parse(store.get('mp-gold-layers', '') || '{}'); } catch (e) { on = {}; }
+    LAYERS.forEach(([k, , d]) => { if (on[k] === undefined) on[k] = d; });
+    const mtfBox = host.querySelector('[data-gc="mtf"]');
+    function paintLayers() { host.querySelectorAll('[data-layer]').forEach((b) => b.classList.toggle('on', !!on[b.dataset.layer])); mtfBox.hidden = !on.mtf; }
+    function smc() { if (ov && rows.length) ov.set(SMC.compute(rows.slice(0, -1).concat(rows.slice(-1)), on)); }
+    // Internal structure trend on 15m, 1h, 4h and 1D, refreshed every 5 minutes.
+    async function mtf() {
+      if (!on.mtf || !SMC) return;
+      const out = await Promise.all([['15m', '15m'], ['1h', '1H'], ['4h', '4H'], ['1d', '1D']].map(async ([iv, l]) => {
+        try { const d = await (await fetch(REST + '&interval=' + iv + '&limit=300')).json(); return [l, Array.isArray(d) ? SMC.trendOf(d.map(toBar)) : 0]; } catch (e) { return [l, 0]; }
+      }));
+      mtfBox.innerHTML = '<span class="lbl">Structure trend</span>' + out.map(([l, t]) => `<span class="${t > 0 ? 'up' : t < 0 ? 'down' : ''}"><b>${l}</b> ${t > 0 ? '▲ Bullish' : t < 0 ? '▼ Bearish' : '— Unclear'}</span>`).join('');
+    }
+    host.querySelector('.gc-layers').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-layer]'); if (!b) return;
+      on[b.dataset.layer] = !on[b.dataset.layer]; store.set('mp-gold-layers', JSON.stringify(on));
+      paintLayers(); smc(); if (b.dataset.layer === 'mtf') mtf();
+    });
+    paintLayers(); mtf(); setInterval(() => { if (!document.hidden) mtf(); }, 5 * 60e3);
     setInterval(countdown, 1000);
     chart.timeScale().subscribeVisibleLogicalRangeChange(() => requestAnimationFrame(countdown));
     let v20 = [], v50 = [];
-    function redrawEma() { v20 = emaOf(rows, 20); v50 = emaOf(rows, 50); e20.setData(v20); e50.setData(v50); }
+    // The 20 EMA is coloured by its direction: blue while rising, red while falling.
+    const emaCol = (arr, i) => (i > 0 && arr[i].value < arr[i - 1].value ? '#ff5d6c' : '#2962ff');
+    function redrawEma() { v20 = emaOf(rows, 20); v50 = emaOf(rows, 50); v20.forEach((pt, i) => { pt.color = emaCol(v20, i); }); e20.setData(v20); e50.setData(v50); }
     // Update only the last EMA point from the one before it, so the live lines continue the full history's values.
     function tickEma(isNew) {
       const step = (arr, n) => {
@@ -87,7 +116,7 @@
         if (isNew) arr.push(pt); else arr[i] = pt;
         return pt;
       };
-      e20.update(step(v20, 20)); e50.update(step(v50, 50));
+      const p20 = step(v20, 20); p20.color = emaCol(v20, v20.length - 1); e20.update(p20); e50.update(step(v50, 50));
     }
     async function levels() {
       // 20-day high / low and today's typical range, from XAUUSDT daily bars (the same market as the candles).
@@ -112,7 +141,7 @@
         const d = await (await fetch(REST + '&interval=' + tf + '&limit=500')).json();
         if (!Array.isArray(d) || !d.length) throw new Error('no data');
         rows = d.map(toBar);
-        candles.setData(rows); redrawEma();
+        candles.setData(rows); redrawEma(); smc();
         chart.timeScale().fitContent();
         requestAnimationFrame(countdown);
         if (rows.length > 150) chart.timeScale().setVisibleLogicalRange({ from: rows.length - 150, to: rows.length + 3 });
@@ -137,6 +166,7 @@
       else if (!last || bar.time > last.time) { rows.push(bar); isNew = true; }
       else return;
       candles.update(bar); countdown(); tickEma(isNew);
+      if (isNew) smc();                                   // a candle closed: redraw the price-action layers
       lastMsg = Date.now();
       setLive('● live' + (feed === 'binance' ? '' : feed === 'bybit' ? ' (Bybit)' : ' (every 5 s)'), 'on');
       document.dispatchEvent(new CustomEvent('gold:tick', { detail: { price: bar.close } }));
@@ -146,8 +176,8 @@
       const last = rows[rows.length - 1]; if (!last || !(price > 0)) return;
       const step = STEPS[tf], t = Math.floor(ms / 1000 / step) * step + IST;
       if (t < last.time) return;
-      if (t === last.time) apply({ time: t, open: last.open, high: Math.max(last.high, price), low: Math.min(last.low, price), close: price });
-      else apply({ time: t, open: price, high: price, low: price, close: price });
+      if (t === last.time) apply({ time: t, open: last.open, high: Math.max(last.high, price), low: Math.min(last.low, price), close: price, volume: last.volume });
+      else apply({ time: t, open: price, high: price, low: price, close: price, volume: 0 });
     }
     function stopFeeds() {
       if (ws) { ws.onclose = null; ws.onmessage = null; try { ws.close(); } catch (e) { /* ignore */ } ws = null; }
@@ -168,11 +198,11 @@
         let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
         if (feed === 'binance') {
           const d = m && m.data; if (!d) return;
-          if (d.e === 'kline' && d.k && d.k.i === tf) { const k = d.k; apply({ time: Math.floor(k.t / 1000) + IST, open: +k.o, high: +k.h, low: +k.l, close: +k.c }); }
+          if (d.e === 'kline' && d.k && d.k.i === tf) { const k = d.k; apply({ time: Math.floor(k.t / 1000) + IST, open: +k.o, high: +k.h, low: +k.l, close: +k.c, volume: +k.v }); }
           else if (d.e === 'aggTrade') trade(+d.p, +d.T);
         } else {
           const topic = m && m.topic || '';
-          if (topic.startsWith('kline.') && Array.isArray(m.data)) m.data.forEach((k) => apply({ time: Math.floor(+k.start / 1000) + IST, open: +k.open, high: +k.high, low: +k.low, close: +k.close }));
+          if (topic.startsWith('kline.') && Array.isArray(m.data)) m.data.forEach((k) => apply({ time: Math.floor(+k.start / 1000) + IST, open: +k.open, high: +k.high, low: +k.low, close: +k.close, volume: +k.volume }));
           else if (topic.startsWith('publicTrade.') && Array.isArray(m.data)) m.data.forEach((x) => trade(+x.p, +x.T));
         }
       };
