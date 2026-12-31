@@ -1,5 +1,67 @@
 [
   {
+    "slug": "patanjali-stock-spotlight-31-dec-2026",
+    "title": "Patanjali Foods Surges 11.4% on 6.4x Volume",
+    "excerpt": "Patanjali Foods (PATANJALI) rose 11.40% to ₹254.50 on volume 6.4 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2026-12-31T15:39:19+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "PATANJALI",
+      "Patanjali Foods"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-realty-gains-1-42-percent-as-56-of-78-stocks-advance",
+    "title": "Nifty Realty Gains 1.42% as 56 of 78 Stocks Advance",
+    "excerpt": "Nifty Realty rose 1.42% (13.05 points) to 929.50. Across 78 listed Realty stocks, 56 advanced and 20 declined.",
+    "category": "sector-analysis",
+    "date": "2026-12-31T15:39:19+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty Realty",
+      "Sector Analysis",
+      "Realty",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-31-dec-2026",
+    "title": "Nifty 50 Daily Wrap — 31 Dec 2026: Gains 0.72%",
+    "excerpt": "Nifty 50 rose 181.75 points (0.72%) to close at 25,260.40, with 33 of 50 constituents advancing and 17 declining. Metal was the strongest sector (+1.92%) and Pharma the weakest (-1.20%).",
+    "category": "daily-wrap",
+    "date": "2026-12-31T15:39:19+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Bullish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fii-selling-resumes-with-369-08-cr-outflow-as-diis-turn-buyers",
     "title": "FII Selling Resumes with ₹369.08 Cr Outflow as DIIs Turn Buyers",
     "excerpt": "FIIs were net sellers of ₹369.08 Cr and DIIs net buyers of ₹2,479.38 Cr on 30 Dec 2026, a combined net inflow of ₹2,110.30 Cr.",
