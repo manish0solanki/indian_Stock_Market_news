@@ -1,5 +1,67 @@
 [
   {
+    "slug": "affle-stock-spotlight-1-jan-2027",
+    "title": "Affle 3i Surges 9.3% on 9.8x Volume, Reclaims 50-Day Average",
+    "excerpt": "Affle 3i (AFFLE) rose 9.25% to ₹1,679.00 on volume 9.8 times its three-month average.",
+    "category": "stock-spotlight",
+    "date": "2027-01-01T15:39:39+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Stock Spotlight",
+      "AFFLE",
+      "Affle 3i"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data",
+      "news"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-oil-and-gas-slips-1-00-percent-as-large-caps-lead-the-decline",
+    "title": "Nifty Oil & Gas Slips 1.00% as Large Caps Lead the Decline",
+    "excerpt": "Nifty Oil & Gas fell 1.00% (110.25 points) to 10,907.40. Across 34 listed Oil & Gas stocks, 19 advanced and 15 declined.",
+    "category": "sector-analysis",
+    "date": "2027-01-01T15:39:39+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty Oil & Gas",
+      "Sector Analysis",
+      "Oil & Gas",
+      "Market Breadth"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-sector-indices",
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
+    "slug": "nifty-50-daily-wrap-1-jan-2027",
+    "title": "Nifty 50 Daily Wrap — 1 Jan 2027: Drops 0.07%",
+    "excerpt": "Nifty 50 fell 17.10 points (0.07%) to close at 25,292.80, with 22 of 50 constituents advancing and 25 declining. Auto was the strongest sector (+0.55%) and Oil & Gas the weakest (-1.00%).",
+    "category": "daily-wrap",
+    "date": "2027-01-01T15:39:39+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "Nifty 50",
+      "Market Wrap",
+      "Sensex",
+      "Bank Nifty",
+      "Mildly Bearish"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-market-data"
+    ],
+    "bot": true
+  },
+  {
     "slug": "fiis-return-to-net-buying-with-1-492-62-cr-inflow-as-dii-buying-extends-to-second-straight-session",
     "title": "FIIs Return to Net Buying with ₹1,492.62 Cr Inflow as DII Buying Extends to Second Straight Session",
     "excerpt": "FIIs were net buyers of ₹1,492.62 Cr and DIIs net buyers of ₹1,282.50 Cr on 31 Dec 2026, a combined net inflow of ₹2,775.12 Cr.",
