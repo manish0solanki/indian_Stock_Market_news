@@ -1,5 +1,26 @@
 [
   {
+    "slug": "fii-selling-resumes-with-683-65-cr-outflow-as-diis-turn-sellers",
+    "title": "FII Selling Resumes with ₹683.65 Cr Outflow as DIIs Turn Sellers",
+    "excerpt": "FIIs were net sellers of ₹683.65 Cr and DIIs net sellers of ₹1,215.61 Cr on 1 Jan 2027, a combined net outflow of ₹1,899.26 Cr.",
+    "category": "fiidii-flows",
+    "date": "2027-01-01T19:19:17+05:30",
+    "readTime": "2 min read",
+    "tags": [
+      "FII",
+      "DII",
+      "Institutional Flows",
+      "Nifty 50",
+      "Indian Stock Market"
+    ],
+    "author": "MarketPulse AI",
+    "featured": false,
+    "dataSources": [
+      "nse-fii-dii-provisional"
+    ],
+    "bot": true
+  },
+  {
     "slug": "affle-stock-spotlight-1-jan-2027",
     "title": "Affle 3i Surges 9.3% on 9.8x Volume, Reclaims 50-Day Average",
     "excerpt": "Affle 3i (AFFLE) rose 9.25% to ₹1,679.00 on volume 9.8 times its three-month average.",
